@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   AXIO OS — Design System
+   Dark canvas · purple glow · glassmorphism · futuristic command center
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Canvas ── */
+  --color-void: #050509;
+  --color-abyss: #08080f;
+  --color-surface: #0c0c16;
+  --color-surface-2: #11111f;
+
+  /* ── Brand / purple spectrum ── */
+  --color-axio-50: #f5f3ff;
+  --color-axio-100: #ede9fe;
+  --color-axio-200: #ddd6fe;
+  --color-axio-300: #c4b5fd;
+  --color-axio-400: #a78bfa;
+  --color-axio-500: #8b5cf6;
+  --color-axio-600: #7c3aed;
+  --color-axio-700: #6d28d9;
+  --color-axio-800: #5b21b6;
+  --color-axio-900: #4c1d95;
+
+  /* ── Accents ── */
+  --color-cyan-glow: #22d3ee;
+  --color-emerald-glow: #34d399;
+  --color-amber-glow: #fbbf24;
+  --color-rose-glow: #fb7185;
+  --color-blue-glow: #60a5fa;
+
+  /* ── Text ── */
+  --color-ink: #f4f3ff;
+  --color-ink-soft: #b8b6cc;
+  --color-ink-faint: #6f6d85;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.025);
+  --glass-bg-strong: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-bright: rgba(168, 139, 250, 0.28);
+  --glow-purple: rgba(139, 92, 246, 0.45);
+}
+
+* {
+  border-color: var(--glass-border);
+}
+
+html,
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(1000px 700px at 100% 0%, rgba(34, 211, 238, 0.07), transparent 55%),
+    radial-gradient(900px 900px at 80% 110%, rgba(139, 92, 246, 0.12), transparent 60%),
+    var(--color-void);
+  background-attachment: fixed;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.4);
+  background-clip: content-box;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Utility classes
+   ═══════════════════════════════════════════════════════════════ */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.015)
+  );
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.012)
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-bright);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.12),
+    0 18px 60px -20px rgba(124, 58, 237, 0.45);
+}
+
+/* Hairline gradient top-edge that many premium dashboards use */
+.edge-light::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(168, 139, 250, 0.5),
+    transparent
+  );
+  border-radius: inherit;
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px -8px var(--glow-purple);
+}
+
+.text-glow {
+  text-shadow: 0 0 24px rgba(168, 139, 250, 0.55);
+}
+
+.label-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.6875rem;
+  color: var(--color-ink-faint);
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #fff 10%, #c4b5fd 55%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+}
+
+/* ── Status dots ── */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: inherit;
+  opacity: 0.35;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-22px) translateX(12px); }
+}
+
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.06); filter: brightness(1.25); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes equalize {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+.animate-orb { animation: orb-breathe 4.5s ease-in-out infinite; }
+.animate-rise { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-spin-slow { animation: spin-slow 18s linear infinite; }
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 25%,
+    rgba(168, 139, 250, 0.12) 50%,
+    rgba(255, 255, 255, 0.02) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* Voice / activity equalizer bars */
+.eq-bar {
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c4b5fd, #8b5cf6);
+  transform-origin: bottom;
+  animation: equalize 1s ease-in-out infinite;
+}
+
+/* Animated grid backdrop */
+.grid-backdrop {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Form inputs */
+.axio-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.5rem 0.75rem;
+  font-size: 13px;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.axio-input:focus {
+  border-color: var(--glass-border-bright);
+}
+.axio-input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+/* Respect users who prefer reduced motion — still the ambient animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
